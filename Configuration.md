@@ -12,7 +12,7 @@ Leave **`dev`** options off for players and production servers.
 | `001_ductTransitDebug` | `false` | Item transit cancel tracing on dedicated server (`[DUCT-TRN]`) |
 | `002_ductRoutingDebug` | `false` | Routing cache / BFS diagnostics (`[DUCT-RTG]`) |
 | `003_ductCacheDebug` | `false` | Network cache invalidation tracing (`[DUCT-CCH]`) |
-| `004_cableFacadesConfigSeed` | `true` | One-shot Cable Facades whitelist seed; then set false automatically |
+| `004A_cableFacadesConfigSeed` | `true` | One-shot Cable Facades whitelist repair (`duct` + `project_duct`, strips legacy `another_dynamics:*`); then set false automatically |
 
 ## `logistics`
 

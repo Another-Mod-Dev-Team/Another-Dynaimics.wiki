@@ -19,9 +19,7 @@ Any item in these tags can disconnect/reconnect duct arms like the Bulky Wrench:
 
 ## Cable Facades
 
-- Soft dependency. Ducts participate via facade support registration / tags.
-- Config flag `dev.004_cableFacadesConfigSeed` (default `true`): one-shot append of `another_dynamics:*` to Cable Facades whitelist, then the option flips off. API/tag registration still runs every launch.
-- Project → real duct conversion preserves facades when the compat path runs.
+Compatibility with Cable Facades covers: you can hide ducts behind facades from that mod. When you convert Project Duct into a real duct, the facade cover is kept and is not dropped as an item.
 
 ## Mekanism
 
@@ -49,7 +47,7 @@ Import is **one-way** (Pipez → Settings Copier). The mod never writes Pipez NB
 | Mod | Role |
 |-----|------|
 | **JEI** | Ghost ingredients into filter UI |
-| **FTB Ultimine** | Select connected ducts of the same logical id |
+| **FTB Ultimine** | Mass-break only: same logical duct type on the same connected network (Project Duct: same scaffold network). Does **not** mass-place. |
 
 ## Hard dependencies
 
