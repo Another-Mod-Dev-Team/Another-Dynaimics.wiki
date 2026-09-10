@@ -72,13 +72,13 @@ Energy/heat quantity uses the same operators under `extract` / `quantity`.
 
 | `for` | Quantity field | Notes |
 |-------|----------------|-------|
-| `item` | `quantity` (legacy `batch` accepted) | + optional `rate`, `speed`, `filter` |
-| `fluid` | `quantity` | + `rate`, `speed`, `filter` |
-| `gas` | `quantity` | Mek chemicals; + `rate`, `speed`, `filter` |
+| `item` | `quantity` | + optional `rate`, `speed`, `seq_stack`, `filter` |
+| `fluid` | `quantity` | + `rate`, `speed`, `seq_stack`, `filter` |
+| `gas` | `quantity` | Mek chemicals; + `rate`, `speed`, `seq_stack`, `filter` |
 | `energy` | **`extract`** (not `quantity`) | + `rate`, `speed` |
 | `heat` | `quantity` | + `rate`, `speed` |
 
-### Quantity / extract / rate / speed objects
+### Quantity / extract / rate / speed / seq_stack objects
 
 Each may contain any of:
 
@@ -88,6 +88,9 @@ Each may contain any of:
 
 - Lower `rate` / `speed` **mult** = faster actions / travel (values are multipliers on the duct base).
 - `speed` mult `0.0` is used on the top module for near-instant travel.
+- **`seq_stack` (Sequential Stacks)** — present from **1.3.0.0.0**. Uses the same `set` / `add` / `mult` operators. Raises how many extract/retrieve shipments fire per rate tick (default 1 without support). Builtin III/IV/V use `set` 2 / 4 / 8.
+- **`seq_stack` key aliases** (same modifiers; first non-empty wins): `seq_stack`, `seq_stacks`, `sequential_stack`, `sequential_stacks`, `seq`, `seqs`, `stack`, `stacks`.
+
 
 ### Filter slot modifiers
 
@@ -108,11 +111,11 @@ Only `add` (and stacking via set/mult if present) is used in shipped modules.
 
 | Item | Display | Role |
 |------|---------|------|
-| `inc_module_0` | I | Mild batch / filter / FE boost; heat `set` 400 |
-| `inc_module_1` | II | Stronger batch / filters / FE; heat `set` 8000 |
-| `inc_module_2` | III | Large filter banks; FE ×100; heat `set` 100000 |
-| `inc_module_3` | IV | Fluid/gas 256k; FE ×500000; heat `set` 100000 |
-| `inc_module_4` | V | Instant travel; max-int style caps (incl. heat) |
+| `inc_module_0` | I | Mild quantity / filter / FE boost; heat `set` 400 |
+| `inc_module_1` | II | Stronger quantity / filters / FE; heat `set` 8000 |
+| `inc_module_2` | III | Large filter banks; Sequential Stacks `set` 2; FE ×100; heat `set` 100000 |
+| `inc_module_3` | IV | Fluid/gas 256k; Sequential Stacks `set` 4; FE ×250000; heat `set` 100000 |
+| `inc_module_4` | V | Instant travel; Sequential Stacks `set` 8; max-int style caps (incl. heat) |
 
 All are tagged `#another_dynamics:increment_modules` and list that tag under `incompatible_with`.
 

@@ -22,7 +22,7 @@ Leave **`dev`** options off for players and production servers.
 
 ## Balance
 
-Rates, batches, filter banks, module effects, and feature locks are **not** in this config — use datapacks:
+Rates, quantities, Sequential Stacks, filter banks, module effects, and feature locks are **not** in this config — use datapacks:
 
 - [Declare Duct](Declare-Duct)
 - [Declare Module](Declare-Module)

@@ -4,7 +4,7 @@
 **Path:** `data/<namespace>/load/**/*.json`  
 **Reload:** `/reload`
 
-Defines a **logical duct id**: transport kinds, batch/rate/speed, filter bank sizes, module slots, rendering, and feature restrictions. Creative stacks use the shared duct item + logical-id component; you do not register a new block class from datapack alone (builtin items already cover shipped types).
+Defines a **logical duct id**: transport kinds, quantity/rate/speed, Sequential Stacks, filter bank sizes, module slots, rendering, and feature restrictions. Creative stacks use the shared duct item + logical-id component; you do not register a new block class from datapack alone (builtin items already cover shipped types).
 
 ## Minimal example
 
@@ -19,6 +19,7 @@ Defines a **logical duct id**: transport kinds, batch/rate/speed, filter bank si
     {
       "dec": "item",
       "batch": { "default": 64, "max": -1 },
+      "seq_stack": { "default": 1, "max": 16 },
       "rate": { "default": 5, "min": 1 },
       "speed": { "default": 5, "min": 2 },
       "filter": {
@@ -67,11 +68,14 @@ Each entry needs `dec` plus kind-specific stats.
 
 | Field | Description |
 |-------|-------------|
-| `batch.default` / `batch.max` | Transfer quantity; `max: -1` = uncapped |
+| `batch.default` / `batch.max` | Transfer quantity per shipment; `max: -1` = uncapped |
+| `seq_stack.default` / `seq_stack.max` | **Sequential Stacks** (from **1.3.0.0.0**): how many extract/retrieve shipments to schedule per rate tick (default 1, hard cap 16); modules can raise the setting cap |
 | `rate.default` / `rate.min` | Action interval (ticks); lower = faster |
 | `speed.default` / `speed.min` | Travel time along ducts; lower = faster |
 | `filter.allow` / `deny` / `allow_hybrid` / `deny_hybrid` | Base filter line counts |
 | `move_radioactive` | (`mek_gas` only) allow radioactive chemicals |
+
+**`seq_stack` key aliases** (same object; first match wins): `seq_stack`, `seq_stacks`, `sequential_stack`, `sequential_stacks`, `seq`, `seqs`, `stack`, `stacks`.
 
 ### `forge_energy`
 
