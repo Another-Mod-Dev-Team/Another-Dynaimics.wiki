@@ -49,7 +49,7 @@ Defines a **logical duct id**: transport kinds, quantity/rate/speed, Sequential 
 | `id` | yes | Logical duct id (`namespace:path`) |
 | `name` | no | Lang key for display |
 | `put_in_creative_menu` | no | Default false if omitted by loader rules; builtin files set `true` |
-| `sound` | no | e.g. `metallic` |
+| `sound` | no | Place/break/step sound key (case-insensitive). Default / unknown → `copper`. See [Sound list](#sound-list) |
 | `module_slots` | no | Face module capacity (integer ≥ 0) |
 | `can_transport` | yes | Array of transport entries (see below) |
 | `connect_with_compatbile` | no | Typo alias kept; whether to connect with compatible networks |
@@ -59,6 +59,118 @@ Defines a **logical duct id**: transport kinds, quantity/rate/speed, Sequential 
 | `restrictions` | no | Optional object wrapping feature fields instead of root |
 | `rendering` | no | Textures / models / `always_opaque` |
 | `neoforge:conditions` | no | Standard NeoForge load conditions (e.g. `mod_loaded`) |
+
+## Sound list
+
+Optional top-level `sound`. Matching is case-insensitive. Blank or unknown values fall back to **`copper`** (unknown values also log a warning).
+
+Keys currently accepted by the shipped mod:
+
+| Sound key | Notes |
+|-----------|--------|
+| `copper` | Default when omitted / unknown |
+| `metal`, `metallic`, `iron` | Same metal sound |
+| `rock`, `stone` | Same stone sound |
+| `glass` | |
+| `wood` | |
+| `wool` | |
+| `sand` | |
+| `gravel` | |
+| `grass` | |
+| `lily_pad` | |
+| `snow` | |
+| `powder_snow` | |
+| `ladder` | |
+| `anvil` | |
+| `slime_block` | |
+| `honey_block` | |
+| `coral_block` | |
+| `bamboo` | |
+| `bamboo_sapling` | |
+| `scaffolding` | |
+| `sweet_berry_bush` | |
+| `crop` | |
+| `hard_crop` | |
+| `vine` | |
+| `nether_wart` | |
+| `lantern` | |
+| `stem` | |
+| `nylium` | |
+| `fungus` | |
+| `roots` | |
+| `shroomlight` | |
+| `weeping_vines` | |
+| `twisting_vines` | |
+| `soul_sand` | |
+| `soul_soil` | |
+| `basalt` | |
+| `wart_block` | |
+| `netherrack` | |
+| `nether_bricks` | |
+| `nether_sprouts` | |
+| `nether_ore` | |
+| `bone_block` | |
+| `netherite_block` | |
+| `ancient_debris` | |
+| `lodestone` | |
+| `chain` | |
+| `nether_gold_ore` | |
+| `gilded_blackstone` | |
+| `candle` | |
+| `amethyst` | |
+| `amethyst_cluster` | |
+| `small_amethyst_bud` | |
+| `medium_amethyst_bud` | |
+| `large_amethyst_bud` | |
+| `tuff` | |
+| `calcite` | |
+| `dripstone_block` | |
+| `pointed_dripstone` | |
+| `cave_vines` | |
+| `spore_blossom` | |
+| `azalea` | |
+| `flowering_azalea` | |
+| `moss_carpet` | |
+| `pink_petals` | |
+| `moss` | |
+| `big_dripleaf` | |
+| `small_dripleaf` | |
+| `rooted_dirt` | |
+| `hanging_roots` | |
+| `azalea_leaves` | |
+| `sculk_sensor` | |
+| `sculk_catalyst` | |
+| `sculk` | |
+| `sculk_vein` | |
+| `sculk_shrieker` | |
+| `glow_lichen` | |
+| `deepslate` | |
+| `deepslate_bricks` | |
+| `deepslate_tiles` | |
+| `polished_deepslate` | |
+| `froglight` | |
+| `frogspawn` | |
+| `mangrove_roots` | |
+| `muddy_mangrove_roots` | |
+| `mud` | |
+| `mud_bricks` | |
+| `packed_mud` | |
+| `hanging_sign` | |
+| `nether_wood_hanging_sign` | |
+| `bamboo_wood_hanging_sign` | |
+| `bamboo_wood` | |
+| `nether_wood` | |
+| `cherry_wood` | |
+| `cherry_sapling` | |
+| `cherry_leaves` | |
+| `cherry_wood_hanging_sign` | |
+| `chiseled_bookshelf` | |
+| `suspicious_sand` | |
+| `suspicious_gravel` | |
+| `decorated_pot` | |
+| `decorated_pot_cracked` | |
+
+Builtin packs typically use `metallic` or `copper`.
 
 ## `can_transport[]`
 
