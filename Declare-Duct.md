@@ -53,10 +53,9 @@ Defines a **logical duct id**: transport kinds, quantity/rate/speed, Sequential 
 | `module_slots` | no | Face module capacity (integer ≥ 0) |
 | `can_transport` | yes | Array of transport entries (see below) |
 | `connect_with_compatbile` | no | Typo alias kept; whether to connect with compatible networks |
-| `disabled_features` | no | Feature keys to disable (also alias `disabled_feathures`) |
-| `forbidden_features` | no | Hard-forbid keys (same vocabulary as disabled) |
-| `module_features` | no | Reserved / unused in current balance packs |
-| `restrictions` | no | Optional object wrapping feature fields instead of root |
+| `disabled_features` | no | Feature keys always off (alias `disabled_feathures`) |
+| `forbidden_features` | no | Same vocabulary; locked until a module is present on the face/duct (aliases `module_features`, `upgrade_features`) |
+| `restrictions` | no | Optional object wrapping the feature fields above instead of root |
 | `rendering` | no | Textures / models / `always_opaque` |
 | `neoforge:conditions` | no | Standard NeoForge load conditions (e.g. `mod_loaded`) |
 
@@ -207,36 +206,84 @@ If Mekanism chemical/heat APIs are unavailable or gated off (see [Tags and Compa
 
 ## Feature keys (`disabled_features` / `forbidden_features`)
 
-Keys are lowercased by the loader. Unknown keys log a warning.
+Keys are lowercased by the loader. Unknown keys log a warning (any string starting with `mode:`, `routing:`, `list:`, `filter:`, or `special:` counts as “known” for that check).
+
+### `disabled` vs `forbidden`
+
+| Set | Behavior |
+|-----|----------|
+| `disabled_features` | Feature is **always unavailable** |
+| `forbidden_features` | Feature is locked **until a module** is present (face/duct check depending on the feature); same key vocabulary |
+
+Alias: `special:upgrades` → `special:modules`. Field aliases for the forbidden set: `module_features`, `upgrade_features`.
 
 ### Special
 
 | Key | Effect |
 |-----|--------|
-| `special:channel` | Disables channel / multi-lane controls |
-| `special:modules` | Disables module slots UI/behavior (`special:upgrades` is accepted as alias) |
+| `special:channel` | Channel / multi-lane controls |
+| `special:modules` | Module slots UI/behavior (`special:upgrades` alias) |
 
 ### Filter syntax families
 
-| Key | Blocks lines starting with |
-|-----|----------------------------|
-| `filter:item` | exact id / `-id` style |
-| `filter:tag` | `#` |
-| `filter:modid` | `@` |
-| `filter:nbt` | `?` |
-| `filter:predefined` | `&` macros |
-| `filter:remote_node` | remote destination binding |
+| Key | What it gates |
+|-----|----------------|
+| `filter:item` | Exact item id lines (no special prefix) |
+| `filter:tag` | Lines starting with `#` |
+| `filter:modid` | Lines starting with `@` |
+| `filter:nbt` | Lines starting with `?` |
+| `filter:predefined` | Lines starting with `&` macros |
+| `filter:remote_node` | Remote destination binding (tool / GUI), not a filter-line prefix |
 
-### Modes / routing / lists
+### Modes
 
-Generated patterns (see `DuctFeatureKeys`):
+| Key |
+|-----|
+| `mode:none` |
+| `mode:extraction` |
+| `mode:filtering_insertion` |
+| `mode:extraction_filtering` |
+| `mode:retrieving` |
+| `mode:retrieving_extraction` |
 
-- `mode:<nodemode>` — e.g. `mode:extraction`, `mode:retrieving`
-- `routing:nearest` | `farthest` | `middlest` | `round_robin` | `random`
-- `list:<context>:allow` | `deny` | `precedence`  
-  Context examples: `list:extraction:allow`, `list:extraction_filtering:extractor:deny`, `list:retrieving_extraction:retriever:precedence`
+### Routing
 
-Use these to strip modes or list editing from a duct type without changing Java.
+| Key |
+|-----|
+| `routing:nearest` |
+| `routing:farthest` |
+| `routing:middlest` |
+| `routing:round_robin` |
+| `routing:random` |
+
+### Lists (allow / deny / precedence)
+
+Suffix is always one of: `allow`, `deny`, `precedence`.
+
+**Simple modes** (no bank segment):
+
+| Key pattern |
+|-------------|
+| `list:extraction:<suffix>` |
+| `list:filtering_insertion:<suffix>` |
+| `list:retrieving:<suffix>` |
+
+**`mode:none`** (bank = `extractor` \| `retriever` \| `filter`):
+
+| Key pattern |
+|-------------|
+| `list:none:<bank>:<suffix>` |
+
+**Hybrid modes** (bank = `extractor` \| `filter` \| `retriever`):
+
+| Key pattern |
+|-------------|
+| `list:extraction_filtering:<bank>:<suffix>` |
+| `list:retrieving_extraction:<bank>:<suffix>` |
+
+Examples: `list:extraction:allow`, `list:extraction_filtering:extractor:deny`, `list:retrieving_extraction:retriever:precedence`, `list:none:filter:allow`.
+
+Use these to strip modes, routing options, filter syntax, or list editing from a duct type without changing Java.
 
 ## Builtin logical ids (shipped)
 
