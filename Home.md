@@ -1,5 +1,11 @@
 # Another Dynamics — Pack Developers Documentation
 
+> [!IMPORTANT]
+> ## 📖 This documentation has moved to [Another Mod Dev Wiki](https://www.anothermoddevwiki.eu/#/another-dynaimics/Home)
+> The **recommended** place to read these docs is now **[anothermoddevwiki.eu](https://www.anothermoddevwiki.eu/#/another-dynaimics/Home)**: better navigation, full-text search across all my mods, and a cleaner layout.
+>
+> This GitHub wiki is still kept up to date as a backup, but the website is the primary source.
+
 This wiki documents **datapack APIs**, tags, config, and version gates for pack makers and integrators. It is **not** a player guide (see the CurseForge / Modrinth description for that).
 
 Authors: Unfamily, Iskandert · Loader: **NeoForge only**.
