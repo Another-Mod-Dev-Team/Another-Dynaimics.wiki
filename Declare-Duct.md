@@ -65,132 +65,132 @@ Optional top-level `sound`. Matching is case-insensitive. Blank or unknown value
 
 **How keys are resolved (1.3.0.1.0+):** every public static `SoundType` field on vanilla Minecraft is accepted as its **lowercase** name (via reflection). Pack-friendly aliases: `metallic` → `metal`, `rock` → `stone`, and **`iron` → `metal`** (forced even on 26.x, where vanilla also has a separate `SoundType.IRON` that is nearly identical).
 
-The table below lists accepted keys. Column **From** is the earliest Minecraft/NeoForge line where that vanilla `SoundType` exists (`1.21.1+` = also on 1.21.1; `26.1.2+` = 26.1.2 onward only — on 1.21.1 those fall back to `copper` with a warning).
+The **From** column is the earliest Minecraft/NeoForge line where that key is valid: `1.21.1+` (both builds) or `26.1.2+` (26.1.2 onward only; on 1.21.1 those fall back to `copper` with a warning). Rows are ordered **1.21.1+ first**, then **26.1.2+** at the end.
 
 | Sound key | From | Notes |
 |-----------|------|--------|
 | `copper` | 1.21.1+ | Default when omitted / unknown |
 | `metal`, `metallic`, `iron` | 1.21.1+ | Same metal sound (`iron` / `metallic` are aliases) |
 | `stone`, `rock` | 1.21.1+ | Same stone sound |
-| `amethyst` | |
-| `amethyst_cluster` | |
-| `ancient_debris` | |
-| `anvil` | |
-| `azalea` | |
-| `azalea_leaves` | |
-| `bamboo` | |
-| `bamboo_sapling` | |
-| `bamboo_wood` | |
-| `bamboo_wood_hanging_sign` | |
-| `basalt` | |
-| `big_dripleaf` | |
-| `bone_block` | |
-| `cactus_flower` | 26.1.2+ | |
-| `calcite` | |
-| `candle` | |
-| `cave_vines` | |
-| `chain` | |
-| `cherry_leaves` | |
-| `cherry_sapling` | |
-| `cherry_wood` | |
-| `cherry_wood_hanging_sign` | |
-| `chiseled_bookshelf` | |
-| `cobweb` | |
-| `copper_bulb` | |
-| `copper_golem_statue` | 26.1.2+ | |
-| `copper_grate` | |
-| `coral_block` | |
-| `creaking_heart` | 26.1.2+ | |
-| `crop` | |
-| `decorated_pot` | |
-| `decorated_pot_cracked` | |
-| `deepslate` | |
-| `deepslate_bricks` | |
-| `deepslate_tiles` | |
-| `dried_ghast` | 26.1.2+ | |
-| `dripstone_block` | |
+| `amethyst` | 1.21.1+ | |
+| `amethyst_cluster` | 1.21.1+ | |
+| `ancient_debris` | 1.21.1+ | |
+| `anvil` | 1.21.1+ | |
+| `azalea` | 1.21.1+ | |
+| `azalea_leaves` | 1.21.1+ | |
+| `bamboo` | 1.21.1+ | |
+| `bamboo_sapling` | 1.21.1+ | |
+| `bamboo_wood` | 1.21.1+ | |
+| `bamboo_wood_hanging_sign` | 1.21.1+ | |
+| `basalt` | 1.21.1+ | |
+| `big_dripleaf` | 1.21.1+ | |
+| `bone_block` | 1.21.1+ | |
+| `calcite` | 1.21.1+ | |
+| `candle` | 1.21.1+ | |
+| `cave_vines` | 1.21.1+ | |
+| `chain` | 1.21.1+ | |
+| `cherry_leaves` | 1.21.1+ | |
+| `cherry_sapling` | 1.21.1+ | |
+| `cherry_wood` | 1.21.1+ | |
+| `cherry_wood_hanging_sign` | 1.21.1+ | |
+| `chiseled_bookshelf` | 1.21.1+ | |
+| `cobweb` | 1.21.1+ | |
+| `copper_bulb` | 1.21.1+ | |
+| `copper_grate` | 1.21.1+ | |
+| `coral_block` | 1.21.1+ | |
+| `crop` | 1.21.1+ | |
+| `decorated_pot` | 1.21.1+ | |
+| `decorated_pot_cracked` | 1.21.1+ | |
+| `deepslate` | 1.21.1+ | |
+| `deepslate_bricks` | 1.21.1+ | |
+| `deepslate_tiles` | 1.21.1+ | |
+| `dripstone_block` | 1.21.1+ | |
 | `empty` | 1.21.1+ | Vanilla empty SoundType |
-| `flowering_azalea` | |
-| `froglight` | |
-| `frogspawn` | |
-| `fungus` | |
-| `gilded_blackstone` | |
-| `glass` | |
-| `glow_lichen` | |
-| `grass` | |
-| `gravel` | |
-| `hanging_roots` | |
-| `hanging_sign` | |
-| `hard_crop` | |
-| `heavy_core` | |
-| `honey_block` | |
-| `ladder` | |
-| `lantern` | |
-| `large_amethyst_bud` | |
+| `flowering_azalea` | 1.21.1+ | |
+| `froglight` | 1.21.1+ | |
+| `frogspawn` | 1.21.1+ | |
+| `fungus` | 1.21.1+ | |
+| `gilded_blackstone` | 1.21.1+ | |
+| `glass` | 1.21.1+ | |
+| `glow_lichen` | 1.21.1+ | |
+| `grass` | 1.21.1+ | |
+| `gravel` | 1.21.1+ | |
+| `hanging_roots` | 1.21.1+ | |
+| `hanging_sign` | 1.21.1+ | |
+| `hard_crop` | 1.21.1+ | |
+| `heavy_core` | 1.21.1+ | |
+| `honey_block` | 1.21.1+ | |
+| `ladder` | 1.21.1+ | |
+| `lantern` | 1.21.1+ | |
+| `large_amethyst_bud` | 1.21.1+ | |
+| `lily_pad` | 1.21.1+ | |
+| `lodestone` | 1.21.1+ | |
+| `mangrove_roots` | 1.21.1+ | |
+| `medium_amethyst_bud` | 1.21.1+ | |
+| `moss` | 1.21.1+ | |
+| `moss_carpet` | 1.21.1+ | |
+| `mud` | 1.21.1+ | |
+| `mud_bricks` | 1.21.1+ | |
+| `muddy_mangrove_roots` | 1.21.1+ | |
+| `nether_bricks` | 1.21.1+ | |
+| `nether_gold_ore` | 1.21.1+ | |
+| `nether_ore` | 1.21.1+ | |
+| `nether_sprouts` | 1.21.1+ | |
+| `nether_wart` | 1.21.1+ | |
+| `nether_wood` | 1.21.1+ | |
+| `nether_wood_hanging_sign` | 1.21.1+ | |
+| `netherite_block` | 1.21.1+ | |
+| `netherrack` | 1.21.1+ | |
+| `nylium` | 1.21.1+ | |
+| `packed_mud` | 1.21.1+ | |
+| `pink_petals` | 1.21.1+ | |
+| `pointed_dripstone` | 1.21.1+ | |
+| `polished_deepslate` | 1.21.1+ | |
+| `polished_tuff` | 1.21.1+ | |
+| `powder_snow` | 1.21.1+ | |
+| `rooted_dirt` | 1.21.1+ | |
+| `roots` | 1.21.1+ | |
+| `sand` | 1.21.1+ | |
+| `scaffolding` | 1.21.1+ | |
+| `sculk` | 1.21.1+ | |
+| `sculk_catalyst` | 1.21.1+ | |
+| `sculk_sensor` | 1.21.1+ | |
+| `sculk_shrieker` | 1.21.1+ | |
+| `sculk_vein` | 1.21.1+ | |
+| `shroomlight` | 1.21.1+ | |
+| `slime_block` | 1.21.1+ | |
+| `small_amethyst_bud` | 1.21.1+ | |
+| `small_dripleaf` | 1.21.1+ | |
+| `snow` | 1.21.1+ | |
+| `soul_sand` | 1.21.1+ | |
+| `soul_soil` | 1.21.1+ | |
+| `sponge` | 1.21.1+ | |
+| `spore_blossom` | 1.21.1+ | |
+| `stem` | 1.21.1+ | |
+| `suspicious_gravel` | 1.21.1+ | |
+| `suspicious_sand` | 1.21.1+ | |
+| `sweet_berry_bush` | 1.21.1+ | |
+| `trial_spawner` | 1.21.1+ | |
+| `tuff` | 1.21.1+ | |
+| `tuff_bricks` | 1.21.1+ | |
+| `twisting_vines` | 1.21.1+ | |
+| `vault` | 1.21.1+ | |
+| `vine` | 1.21.1+ | |
+| `wart_block` | 1.21.1+ | |
+| `weeping_vines` | 1.21.1+ | |
+| `wet_grass` | 1.21.1+ | |
+| `wet_sponge` | 1.21.1+ | |
+| `wood` | 1.21.1+ | |
+| `wool` | 1.21.1+ | |
+| `cactus_flower` | 26.1.2+ | |
+| `copper_golem_statue` | 26.1.2+ | |
+| `creaking_heart` | 26.1.2+ | |
+| `dried_ghast` | 26.1.2+ | |
 | `leaf_litter` | 26.1.2+ | |
-| `lily_pad` | |
-| `lodestone` | |
-| `mangrove_roots` | |
-| `medium_amethyst_bud` | |
-| `moss` | |
-| `moss_carpet` | |
-| `mud` | |
-| `mud_bricks` | |
-| `muddy_mangrove_roots` | |
-| `nether_bricks` | |
-| `nether_gold_ore` | |
-| `nether_ore` | |
-| `nether_sprouts` | |
-| `nether_wart` | |
-| `nether_wood` | |
-| `nether_wood_hanging_sign` | |
-| `netherite_block` | |
-| `netherrack` | |
-| `nylium` | |
-| `packed_mud` | |
-| `pink_petals` | |
-| `pointed_dripstone` | |
-| `polished_deepslate` | |
-| `polished_tuff` | |
-| `powder_snow` | |
 | `resin` | 26.1.2+ | |
 | `resin_bricks` | 26.1.2+ | |
-| `rooted_dirt` | |
-| `roots` | |
-| `sand` | |
-| `scaffolding` | |
-| `sculk` | |
-| `sculk_catalyst` | |
-| `sculk_sensor` | |
-| `sculk_shrieker` | |
-| `sculk_vein` | |
 | `shelf` | 26.1.2+ | |
-| `shroomlight` | |
-| `slime_block` | |
-| `small_amethyst_bud` | |
-| `small_dripleaf` | |
-| `snow` | |
-| `soul_sand` | |
-| `soul_soil` | |
 | `spawner` | 26.1.2+ | |
-| `sponge` | |
-| `spore_blossom` | |
-| `stem` | |
-| `suspicious_gravel` | |
-| `suspicious_sand` | |
-| `sweet_berry_bush` | |
-| `trial_spawner` | |
-| `tuff` | |
-| `tuff_bricks` | |
-| `twisting_vines` | |
-| `vault` | |
-| `vine` | |
-| `wart_block` | |
-| `weeping_vines` | |
-| `wet_grass` | |
-| `wet_sponge` | |
-| `wood` | |
-| `wool` | |
 
 Builtin packs typically use `metallic` or `copper`.
 
