@@ -63,111 +63,134 @@ Defines a **logical duct id**: transport kinds, quantity/rate/speed, Sequential 
 
 Optional top-level `sound`. Matching is case-insensitive. Blank or unknown values fall back to **`copper`** (unknown values also log a warning).
 
-Keys currently accepted by the shipped mod:
+**How keys are resolved (1.3.0.1.0+):** every public static `SoundType` field on vanilla Minecraft is accepted as its **lowercase** name (via reflection). Pack-friendly aliases: `metallic` → `metal`, `rock` → `stone`, and **`iron` → `metal`** (forced even on 26.x, where vanilla also has a separate `SoundType.IRON` that is nearly identical).
 
-| Sound key | Notes |
-|-----------|--------|
-| `copper` | Default when omitted / unknown |
-| `metal`, `metallic`, `iron` | Same metal sound |
-| `rock`, `stone` | Same stone sound |
-| `glass` | |
-| `wood` | |
-| `wool` | |
-| `sand` | |
-| `gravel` | |
-| `grass` | |
-| `lily_pad` | |
-| `snow` | |
-| `powder_snow` | |
-| `ladder` | |
-| `anvil` | |
-| `slime_block` | |
-| `honey_block` | |
-| `coral_block` | |
-| `bamboo` | |
-| `bamboo_sapling` | |
-| `scaffolding` | |
-| `sweet_berry_bush` | |
-| `crop` | |
-| `hard_crop` | |
-| `vine` | |
-| `nether_wart` | |
-| `lantern` | |
-| `stem` | |
-| `nylium` | |
-| `fungus` | |
-| `roots` | |
-| `shroomlight` | |
-| `weeping_vines` | |
-| `twisting_vines` | |
-| `soul_sand` | |
-| `soul_soil` | |
-| `basalt` | |
-| `wart_block` | |
-| `netherrack` | |
-| `nether_bricks` | |
-| `nether_sprouts` | |
-| `nether_ore` | |
-| `bone_block` | |
-| `netherite_block` | |
-| `ancient_debris` | |
-| `lodestone` | |
-| `chain` | |
-| `nether_gold_ore` | |
-| `gilded_blackstone` | |
-| `candle` | |
+The table below lists accepted keys. Column **From** is the earliest Minecraft/NeoForge line where that vanilla `SoundType` exists (`1.21.1+` = also on 1.21.1; `26.1.2+` = 26.1.2 onward only — on 1.21.1 those fall back to `copper` with a warning).
+
+| Sound key | From | Notes |
+|-----------|------|--------|
+| `copper` | 1.21.1+ | Default when omitted / unknown |
+| `metal`, `metallic`, `iron` | 1.21.1+ | Same metal sound (`iron` / `metallic` are aliases) |
+| `stone`, `rock` | 1.21.1+ | Same stone sound |
 | `amethyst` | |
 | `amethyst_cluster` | |
-| `small_amethyst_bud` | |
-| `medium_amethyst_bud` | |
-| `large_amethyst_bud` | |
-| `tuff` | |
-| `calcite` | |
-| `dripstone_block` | |
-| `pointed_dripstone` | |
-| `cave_vines` | |
-| `spore_blossom` | |
+| `ancient_debris` | |
+| `anvil` | |
 | `azalea` | |
-| `flowering_azalea` | |
-| `moss_carpet` | |
-| `pink_petals` | |
-| `moss` | |
-| `big_dripleaf` | |
-| `small_dripleaf` | |
-| `rooted_dirt` | |
-| `hanging_roots` | |
 | `azalea_leaves` | |
-| `sculk_sensor` | |
-| `sculk_catalyst` | |
-| `sculk` | |
-| `sculk_vein` | |
-| `sculk_shrieker` | |
-| `glow_lichen` | |
+| `bamboo` | |
+| `bamboo_sapling` | |
+| `bamboo_wood` | |
+| `bamboo_wood_hanging_sign` | |
+| `basalt` | |
+| `big_dripleaf` | |
+| `bone_block` | |
+| `cactus_flower` | 26.1.2+ | |
+| `calcite` | |
+| `candle` | |
+| `cave_vines` | |
+| `chain` | |
+| `cherry_leaves` | |
+| `cherry_sapling` | |
+| `cherry_wood` | |
+| `cherry_wood_hanging_sign` | |
+| `chiseled_bookshelf` | |
+| `cobweb` | |
+| `copper_bulb` | |
+| `copper_golem_statue` | 26.1.2+ | |
+| `copper_grate` | |
+| `coral_block` | |
+| `creaking_heart` | 26.1.2+ | |
+| `crop` | |
+| `decorated_pot` | |
+| `decorated_pot_cracked` | |
 | `deepslate` | |
 | `deepslate_bricks` | |
 | `deepslate_tiles` | |
-| `polished_deepslate` | |
+| `dried_ghast` | 26.1.2+ | |
+| `dripstone_block` | |
+| `empty` | 1.21.1+ | Vanilla empty SoundType |
+| `flowering_azalea` | |
 | `froglight` | |
 | `frogspawn` | |
+| `fungus` | |
+| `gilded_blackstone` | |
+| `glass` | |
+| `glow_lichen` | |
+| `grass` | |
+| `gravel` | |
+| `hanging_roots` | |
+| `hanging_sign` | |
+| `hard_crop` | |
+| `heavy_core` | |
+| `honey_block` | |
+| `ladder` | |
+| `lantern` | |
+| `large_amethyst_bud` | |
+| `leaf_litter` | 26.1.2+ | |
+| `lily_pad` | |
+| `lodestone` | |
 | `mangrove_roots` | |
-| `muddy_mangrove_roots` | |
+| `medium_amethyst_bud` | |
+| `moss` | |
+| `moss_carpet` | |
 | `mud` | |
 | `mud_bricks` | |
-| `packed_mud` | |
-| `hanging_sign` | |
-| `nether_wood_hanging_sign` | |
-| `bamboo_wood_hanging_sign` | |
-| `bamboo_wood` | |
+| `muddy_mangrove_roots` | |
+| `nether_bricks` | |
+| `nether_gold_ore` | |
+| `nether_ore` | |
+| `nether_sprouts` | |
+| `nether_wart` | |
 | `nether_wood` | |
-| `cherry_wood` | |
-| `cherry_sapling` | |
-| `cherry_leaves` | |
-| `cherry_wood_hanging_sign` | |
-| `chiseled_bookshelf` | |
-| `suspicious_sand` | |
+| `nether_wood_hanging_sign` | |
+| `netherite_block` | |
+| `netherrack` | |
+| `nylium` | |
+| `packed_mud` | |
+| `pink_petals` | |
+| `pointed_dripstone` | |
+| `polished_deepslate` | |
+| `polished_tuff` | |
+| `powder_snow` | |
+| `resin` | 26.1.2+ | |
+| `resin_bricks` | 26.1.2+ | |
+| `rooted_dirt` | |
+| `roots` | |
+| `sand` | |
+| `scaffolding` | |
+| `sculk` | |
+| `sculk_catalyst` | |
+| `sculk_sensor` | |
+| `sculk_shrieker` | |
+| `sculk_vein` | |
+| `shelf` | 26.1.2+ | |
+| `shroomlight` | |
+| `slime_block` | |
+| `small_amethyst_bud` | |
+| `small_dripleaf` | |
+| `snow` | |
+| `soul_sand` | |
+| `soul_soil` | |
+| `spawner` | 26.1.2+ | |
+| `sponge` | |
+| `spore_blossom` | |
+| `stem` | |
 | `suspicious_gravel` | |
-| `decorated_pot` | |
-| `decorated_pot_cracked` | |
+| `suspicious_sand` | |
+| `sweet_berry_bush` | |
+| `trial_spawner` | |
+| `tuff` | |
+| `tuff_bricks` | |
+| `twisting_vines` | |
+| `vault` | |
+| `vine` | |
+| `wart_block` | |
+| `weeping_vines` | |
+| `wet_grass` | |
+| `wet_sponge` | |
+| `wood` | |
+| `wool` | |
 
 Builtin packs typically use `metallic` or `copper`.
 
@@ -196,13 +219,27 @@ Each entry needs `dec` plus kind-specific stats.
 | `transfer` | Max transfer |
 | `ray_color` | Optional hex color for energy ray visuals |
 
+### `unknown_flux` (experimental)
+
+Requires optional **Iskandert's Library** (`iska_lib`). Same field shape as `forge_energy` (`extract`, `transfer`, `rate`, `ray_alpha`, etc.), but amounts are **Unknown Flux** (`long`), not FE — no FE conversion.
+
+| Field | Description |
+|-------|-------------|
+| `extract` | Default extract per action |
+| `transfer` | Legacy transfer field (compatibility) |
+| `rate.default` / `rate.min` | Ticks between actions |
+| `ray_color` | Optional; default `#2b576c` if omitted |
+| `ray_alpha` | Path visibility (client uses `iska_lib:unknown_flux_hit`) |
+
+If `iska_lib` is not loaded, the `unknown_flux` `can_transport` row is **skipped** (other lanes on the same duct still load). AD 1.3.0.1.0 does not ship a builtin duct with this `dec`.
+
 ### `mek_heat`
 
 | Field | Description |
 |-------|-------------|
 | `insulation` | Heat moved per action |
 
-If Mekanism chemical/heat APIs are unavailable or gated off (see [Tags and Compatibility](Tags-and-Compatibility)), `mek_gas` / `mek_heat` entries are **skipped** at load with a warning.
+If Mekanism is missing or chemical/heat APIs are unavailable (see [Tags and Compatibility](Tags-and-Compatibility)), `mek_gas` / `mek_heat` entries are **skipped** at load with a warning.
 
 ## Feature keys (`disabled_features` / `forbidden_features`)
 
